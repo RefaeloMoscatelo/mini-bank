@@ -137,8 +137,14 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding-bottom:40px}
 <section class="panel" id="p-start" role="tabpanel">
   <div class="card">
     <h2>לפני שמתחילים: פותחים את הריפו</h2>
-    <p>כל התרגילים עובדים על אותו ריפו. פותחים אותו ב-VS Code: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>, מקלידים <code>Git: Clone</code>, מדביקים את הכתובת ובוחרים Open.</p>
-    <div class="code"><button class="copy">העתקה</button><pre>https://github.com/RefaeloMoscatelo/mini-bank</pre></div>
+    <p>כל התרגילים עובדים על אותו ריפו.</p>
+    <ol class="steps">
+      <li><b>יוצרים תיקייה חדשה במחשב</b>למשל <code>C:\Workshop</code>. לשם נוריד את הריפו.</li>
+      <li><b>מורידים את הריפו מתוך VS Code</b>לוחצים <span dir="ltr"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></span>, מקלידים <code>Git: Clone</code>, ומדביקים את הכתובת:
+        <div class="code"><button class="copy">העתקה</button><pre>https://github.com/RefaeloMoscatelo/mini-bank</pre></div>
+      </li>
+      <li><b>בוחרים את התיקייה שיצרתם</b>כש-VS Code שואל איפה לשמור, בוחרים את התיקייה מצעד 1. בסיום לוחצים Open.</li>
+    </ol>
     <p class="small">עובדים בדפדפן? אפשר לפתוח את הריפו ישירות ב-<a href="https://github.com/RefaeloMoscatelo/mini-bank">GitHub</a>.</p>
   </div>
   <div class="card">
@@ -209,10 +215,10 @@ Answer in Hebrew. Keep it short and concrete. Do not write code.</pre></div>
         <div class="goal">המטרה: הידע שלכם (מה לבדוק) נשאר שלכם. Copilot מוריד את המחסום של איך לכתוב את זה כאוטומציה.</div>
     <h3>התמצאות ב-VS Code (עם המנחה)</h3>
     <div class="keys">
-      <div><b>פתיחת הריפו</b><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> ← <code>Git: Clone</code></div>
-      <div><b>Explorer: הקבצים</b><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd></div>
-      <div><b>Chat: חלון Copilot</b><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>I</kbd></div>
-      <div><b>Terminal: הרצת פקודות</b><kbd>Ctrl</kbd>+<kbd>`</kbd></div>
+      <div><b>פתיחת הריפו</b><span dir="ltr"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></span> ← <code>Git: Clone</code></div>
+      <div><b>Explorer: הקבצים</b><span dir="ltr"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd></span></div>
+      <div><b>Chat: חלון Copilot</b><span dir="ltr"><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>I</kbd></span></div>
+      <div><b>Terminal: הרצת פקודות</b><span dir="ltr"><kbd>Ctrl</kbd>+<kbd>`</kbd></span></div>
       <div><b>Ask או Agent</b>בתחתית חלון ה-Chat. Ask עונה, Agent גם עורך קבצים ומריץ פקודות.</div>
       <div><b>לצרף קובץ לשאלה</b>מקלידים <code>#file:</code> ובוחרים קובץ</div>
       <div><b>פרומפט שמור של הצוות</b>מקלידים <code>/</code> ובוחרים מהרשימה</div>
@@ -279,7 +285,7 @@ Use getByLabel / getByRole locators only (no CSS selectors). One test per row. A
 
     <h3>מסלול ב׳ · התקנה ובדיקה ראשונה</h3>
     <ol class="steps">
-      <li><b>מתקינים את התוסף ב-VS Code</b>בחלון ה-Extensions (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>) מחפשים <code>Playwright Test for VSCode</code> של Microsoft ומתקינים. צריך Node.js מותקן במחשב.</li>
+      <li><b>מתקינים את התוסף ב-VS Code</b>בחלון ה-Extensions (<span dir="ltr"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd></span>) מחפשים <code>Playwright Test for VSCode</code> של Microsoft ומתקינים. צריך Node.js מותקן במחשב.</li>
       <li><b>יוצרים פרויקט</b>בתיקייה חדשה, בטרמינל:
         <div class="code"><button class="copy">העתקה</button><pre>npm init playwright@latest</pre></div>
         עונים על השאלות (TypeScript, תיקיית tests, להתקין דפדפנים: כן). בסוף יש קובץ <code>playwright.config.ts</code> ובדיקה לדוגמה. בארגון עם Proxy, הורדת הדפדפנים יכולה להיחסם: אם זה קורה, פונים ל-IT.</li>
