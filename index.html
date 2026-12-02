@@ -141,7 +141,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding-bottom:40px}
     <ol class="steps">
       <li><b>יוצרים תיקייה חדשה במחשב</b>למשל <code>C:\Workshop</code>. לשם נוריד את הריפו.</li>
       <li><b>מורידים את הריפו מתוך VS Code</b>לוחצים <span dir="ltr"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd></span>, מקלידים <code>Git: Clone</code>, ומדביקים את הכתובת:
-        <div class="code"><button class="copy">העתקה</button><pre>https://github.com/RefaeloMoscatelo/mini-bank</pre></div>
+        <div class="code"><button class="copy">Copy</button><pre>https://github.com/RefaeloMoscatelo/mini-bank</pre></div>
       </li>
       <li><b>בוחרים את התיקייה שיצרתם</b>כש-VS Code שואל איפה לשמור, בוחרים את התיקייה מצעד 1. בסיום לוחצים Open.</li>
     </ol>
@@ -180,7 +180,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding-bottom:40px}
     <ol class="steps">
       <li><b>פותחים את Copilot Chat</b>נכנסים ל-github.com ולוחצים על סמל Copilot בראש הדף (או ניגשים ישירות ל-github.com/copilot).</li>
       <li><b>מדביקים את הפרומפט עם המשימה</b>
-        <div class="code"><button class="copy">העתקה</button><pre>You are a senior business analyst in a banking team, reviewing a user story before it goes into a sprint.
+        <div class="code"><button class="copy">Copy</button><pre>You are a senior business analyst in a banking team, reviewing a user story before it goes into a sprint.
 
 User story:
 "As a customer, I want a limit on the total amount I can transfer per day, so that my account is protected from fraud. The limit is 20,000 ILS per day."
@@ -193,7 +193,7 @@ Answer in Hebrew. Keep it short and concrete. Do not write code.</pre></div>
       </li>
       <li><b>מחליטים כמו צוות</b>עוברים על השאלות הפתוחות. איפה שאתם לא מסכימים עם ברירת המחדל, כותבים ל-Copilot את ההחלטה שלכם. למשל: "יום = יום קלנדרי לפי שעון ישראל" או "העברות שנדחו לא נספרות".</li>
       <li><b>מבקשים את הגרסה הסופית</b>
-        <div class="code"><button class="copy">העתקה</button><pre>Update the acceptance criteria with our decisions above. Return only the final Gherkin scenarios, numbered, ready to paste into the story.</pre></div>
+        <div class="code"><button class="copy">Copy</button><pre>Update the acceptance criteria with our decisions above. Return only the final Gherkin scenarios, numbered, ready to paste into the story.</pre></div>
       </li>
     </ol>
     <h3>סיימתם כש:</h3>
@@ -203,7 +203,7 @@ Answer in Hebrew. Keep it short and concrete. Do not write code.</pre></div>
       <li><input type="checkbox" id="a3"><label for="a3">אתם מוכנים לשתף את קריטריוני הקבלה עם הבודקים</label></li>
     </ul>
     <div class="bonus"><h3>בונוס</h3>
-      <div class="code"><button class="copy">העתקה</button><pre>Write a short message (in Hebrew) to the Product Owner listing only the decisions we still need from them, each with our recommended answer.</pre></div>
+      <div class="code"><button class="copy">Copy</button><pre>Write a short message (in Hebrew) to the Product Owner listing only the decisions we still need from them, each with our recommended answer.</pre></div>
     </div>
   </div>
 </section>
@@ -226,11 +226,11 @@ Answer in Hebrew. Keep it short and concrete. Do not write code.</pre></div>
     <h3>התרגיל</h3>
     <ol class="steps">
       <li><b>מייצרים טבלת תרחישים</b>ב-Chat, מצב Ask:
-        <div class="code"><button class="copy">העתקה</button><pre>/generate-test-cases #file:docs/stories/daily-limit.md</pre></div>
+        <div class="code"><button class="copy">Copy</button><pre>/generate-test-cases #file:docs/stories/daily-limit.md</pre></div>
       </li>
       <li><b>עושים מה שבודק עושה</b>קוראים את הטבלה. מה חסר? (רמז: מה קורה בחצות? ומה עם שני חשבונות של אותו לקוח?) מבקשים מ-Copilot להוסיף את מה שמצאתם.</li>
       <li><b>הופכים לאוטומציה</b>עוברים למצב Agent:
-        <div class="code"><button class="copy">העתקה</button><pre>Convert the test-case table into pytest tests in tests/test_daily_limit.py.
+        <div class="code"><button class="copy">Copy</button><pre>Convert the test-case table into pytest tests in tests/test_daily_limit.py.
 Use the fake_clock and audit_log fixtures from tests/conftest.py. Run the tests.</pre></div>
       </li>
       <li><b>קוראים את התוצאה</b>טסטים אדומים? זה צפוי, כי הפיצ'ר עוד לא קיים בריפו שלכם. זה בדיוק TDD: הבודקים הגדירו מה "עובד" לפני שנכתב קוד. המפתחים ישתמשו בטסטים שלכם.</li>
@@ -242,7 +242,7 @@ Use the fake_clock and audit_log fixtures from tests/conftest.py. Run the tests.
       <li><input type="checkbox" id="t3"><label for="t3">הקובץ tests/test_daily_limit.py קיים ורץ</label></li>
     </ul>
     <div class="bonus"><h3>בונוס</h3>
-      <div class="code"><button class="copy">העתקה</button><pre>Which of these tests would still pass if the limit were checked with "&gt;" instead of "&gt;="? What does that tell us about our test coverage?</pre></div>
+      <div class="code"><button class="copy">Copy</button><pre>Which of these tests would still pass if the limit were checked with "&gt;" instead of "&gt;="? What does that tell us about our test coverage?</pre></div>
       <p>סיימתם? עברו לטאב <a href="#playwright">Playwright</a> וראו איך אותה טבלה הופכת לבדיקה שרצה על המסך עצמו.</p>
     </div>
   </div>
@@ -275,7 +275,7 @@ Use the fake_clock and audit_log fixtures from tests/conftest.py. Run the tests.
     <h3>מסלול א׳ · בסדנה</h3>
     <ol class="steps">
       <li><b>ממירים את הטבלה לבדיקת מסך</b>באותו Chat שבו יצרתם את טבלת התרחישים:
-        <div class="code"><button class="copy">העתקה</button><pre>Convert 3 rows of the test-case table above into a Playwright test in TypeScript (transfer-limit.spec.ts).
+        <div class="code"><button class="copy">Copy</button><pre>Convert 3 rows of the test-case table above into a Playwright test in TypeScript (transfer-limit.spec.ts).
 Assume a web "Transfer" screen with: an "Amount" field, a "To account" field, a "Send" button,
 and an error message area (role="alert").
 Use getByLabel / getByRole locators only (no CSS selectors). One test per row. Add a short comment above each test with the row ID.</pre></div>
@@ -287,20 +287,20 @@ Use getByLabel / getByRole locators only (no CSS selectors). One test per row. A
     <ol class="steps">
       <li><b>מתקינים את התוסף ב-VS Code</b>בחלון ה-Extensions (<span dir="ltr"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd></span>) מחפשים <code>Playwright Test for VSCode</code> של Microsoft ומתקינים. צריך Node.js מותקן במחשב.</li>
       <li><b>יוצרים פרויקט</b>בתיקייה חדשה, בטרמינל:
-        <div class="code"><button class="copy">העתקה</button><pre>npm init playwright@latest</pre></div>
+        <div class="code"><button class="copy">Copy</button><pre>npm init playwright@latest</pre></div>
         עונים על השאלות (TypeScript, תיקיית tests, להתקין דפדפנים: כן). בסוף יש קובץ <code>playwright.config.ts</code> ובדיקה לדוגמה. בארגון עם Proxy, הורדת הדפדפנים יכולה להיחסם: אם זה קורה, פונים ל-IT.</li>
       <li><b>מקליטים בדיקה בלי לכתוב קוד</b>Playwright מקליט את מה שאתם עושים בדפדפן והופך את זה לקוד:
-        <div class="code"><button class="copy">העתקה</button><pre>npx playwright codegen https://demo.playwright.dev/todomvc</pre></div>
+        <div class="code"><button class="copy">Copy</button><pre>npx playwright codegen https://demo.playwright.dev/todomvc</pre></div>
         נפתחים דפדפן וחלון קוד. מוסיפים משימה, מסמנים אותה כבוצעה, ורואים את הקוד נכתב. אפשר להקליט גם מתוך התוסף: Testing ← Record new.</li>
       <li><b>מוסיפים בדיקה של תוצאה</b>הקלטה מתעדת פעולות. בדיקה צריכה גם תוצאה צפויה. ב-Copilot Chat:
-        <div class="code"><button class="copy">העתקה</button><pre>#file:tests/recorded.spec.ts Add assertions after each step that verify what the user should see.
+        <div class="code"><button class="copy">Copy</button><pre>#file:tests/recorded.spec.ts Add assertions after each step that verify what the user should see.
 Rename the test to describe the scenario. Keep getByRole / getByLabel / getByTestId locators.</pre></div>
       </li>
       <li><b>מריצים ורואים</b>
-        <div class="code"><button class="copy">העתקה</button><pre>npx playwright test --ui</pre></div>
+        <div class="code"><button class="copy">Copy</button><pre>npx playwright test --ui</pre></div>
         מצב UI מראה כל צעד עם צילום מסך, ואפשר "לחזור בזמן" לכל רגע בבדיקה. אחרי הרצה רגילה, <code>npx playwright show-report</code> פותח דוח HTML.</li>
       <li><b>בדיקה נכשלה? נותנים ל-Copilot לחקור</b>
-        <div class="code"><button class="copy">העתקה</button><pre>This Playwright test fails with the error below. Explain in simple terms what went wrong
+        <div class="code"><button class="copy">Copy</button><pre>This Playwright test fails with the error below. Explain in simple terms what went wrong
 (app bug, timing, or a wrong locator), and suggest a fix. Do not add fixed waits (waitForTimeout).
 
 &lt;paste the error here&gt;</pre></div>
@@ -308,7 +308,7 @@ Rename the test to describe the scenario. Keep getByRole / getByLabel / getByTes
     </ol>
 
     <h3>הדוגמה שתקבלו (TodoMVC)</h3>
-    <div class="code"><button class="copy">העתקה</button><pre>import { test, expect } from '@playwright/test';
+    <div class="code"><button class="copy">Copy</button><pre>import { test, expect } from '@playwright/test';
 
 test('user can add a todo item', async ({ page }) =&gt; {
   await page.goto('https://demo.playwright.dev/todomvc');
@@ -335,7 +335,7 @@ test('user can add a todo item', async ({ page }) =&gt; {
 
     <div class="bonus"><h3>השלב הבא: Copilot שמפעיל את הדפדפן בעצמו</h3>
       עם Playwright MCP, ה-Agent של Copilot יכול לפתוח את האפליקציה, לבצע את התרחיש מהטבלה שלכם, ולכתוב את הבדיקה ממה שראה. ב-VS Code מוסיפים לקובץ <code>.vscode/mcp.json</code>:
-      <div class="code"><button class="copy">העתקה</button><pre>{
+      <div class="code"><button class="copy">Copy</button><pre>{
   "servers": {
     "playwright": {
       "command": "npx",
@@ -356,10 +356,10 @@ test('user can add a todo item', async ({ page }) =&gt; {
     <ol class="steps">
       <li><b>קוראים את כללי הצוות</b>פותחים את <code>.github/copilot-instructions.md</code>. הקובץ הזה נטען אוטומטית לכל בקשה ב-Chat וב-Agent.</li>
       <li><b>מבינים את הקוד לפני שנוגעים בו</b>מצב Ask:
-        <div class="code"><button class="copy">העתקה</button><pre>#codebase Explain how a transfer flows through this project, from TransferService.transfer to the audit log. Keep it to 6 bullets.</pre></div>
+        <div class="code"><button class="copy">Copy</button><pre>#codebase Explain how a transfer flows through this project, from TransferService.transfer to the audit log. Keep it to 6 bullets.</pre></div>
       </li>
       <li><b>מממשים עם Agent Mode</b>
-        <div class="code"><button class="copy">העתקה</button><pre>Implement the user story in #file:docs/stories/daily-limit.md: a daily transfer limit of 20,000 ILS per customer, per calendar day in Asia/Jerusalem.
+        <div class="code"><button class="copy">Copy</button><pre>Implement the user story in #file:docs/stories/daily-limit.md: a daily transfer limit of 20,000 ILS per customer, per calendar day in Asia/Jerusalem.
 Follow the team conventions. Add tests. When done, run all tests and fix anything you broke.</pre></div>
         עוקבים אחרי ה-Agent: הוא מתכנן, עורך קבצים ומריץ טרמינל. כל שינוי מוצג כ-Diff, ואתם מחליטים Keep או Undo.</li>
       <li><b>בודקים שהוא עמד בכללים</b>סכומים ב-int אגורות? שגיאה דרך <code>TransferError</code> עם <code>ErrorCode</code> חדש? רישום Audit גם על דחייה? זמן דרך <code>clock</code>?</li>
@@ -382,10 +382,10 @@ Follow the team conventions. Add tests. When done, run all tests and fix anythin
     <div class="goal">אתם מפתחי .NET, והריפו כתוב ב-Python. המטרה: לראות איך Copilot מאפשר לתרום בשפה שאתם לא מכירים, בלי להתפשר על כללי הצוות. בהמשך המנחה מגיע אליכם עם משהו שעוד לא ניסיתם.</div>
     <ol class="steps">
       <li><b>מתרגמים את הפרויקט לעולם שלכם</b>
-        <div class="code"><button class="copy">העתקה</button><pre>#codebase I'm a C#/.NET developer. Map this Python project to .NET concepts I know: project structure, pytest vs xUnit, fixtures vs constructor injection, dataclasses vs records, Protocol vs interface. Short table.</pre></div>
+        <div class="code"><button class="copy">Copy</button><pre>#codebase I'm a C#/.NET developer. Map this Python project to .NET concepts I know: project structure, pytest vs xUnit, fixtures vs constructor injection, dataclasses vs records, Protocol vs interface. Short table.</pre></div>
       </li>
       <li><b>מממשים את הגרסה הקשה של המשימה</b>המגבלה היא לכל לקוח, על כל החשבונות שלו יחד. ל-CUST-1 יש שני חשבונות (ACC-1 ו-ACC-3) ב-<code>conftest.py</code>.
-        <div class="code"><button class="copy">העתקה</button><pre>Implement the daily transfer limit story (#file:docs/stories/daily-limit.md) with these rules:
+        <div class="code"><button class="copy">Copy</button><pre>Implement the daily transfer limit story (#file:docs/stories/daily-limit.md) with these rules:
 - 20,000 ILS per CUSTOMER per calendar day (Asia/Jerusalem), summed across all of the customer's accounts.
 - Exactly 20,000 is allowed; rejected transfers do not count toward the limit.
 - Transfers between two accounts of the same customer do not count.
@@ -393,7 +393,7 @@ Follow the team conventions, add boundary tests, run all tests.</pre></div>
       </li>
       <li><b>כותבים Prompt File משלכם</b>יוצרים <code>.github/prompts/pr-description.prompt.md</code> שכותב תיאור PR מה-Diff הנוכחי: מה השתנה, למה, איך לבדוק, סיכונים. מריצים אותו עם <code>/pr-description</code>.</li>
       <li><b>כללים לפי תיקייה</b>יוצרים <code>.github/instructions/tests.instructions.md</code> עם כללים שחלים רק על טסטים:
-        <div class="code"><button class="copy">העתקה</button><pre>---
+        <div class="code"><button class="copy">Copy</button><pre>---
 applyTo: "tests/**"
 ---
 - One behavior per test. Arrange / Act / Assert separated by blank lines.
@@ -419,7 +419,7 @@ applyTo: "tests/**"
     <ol class="steps">
       <li><b>לוקחים קוד שה-AI כתב</b>הבראנץ' <code>demo/after</code> (המימוש מהדמו), או ה-Diff של חבר מטאב המפתחים.</li>
       <li><b>נותנים ל-Copilot לבקר את עצמו</b>
-        <div class="code"><button class="copy">העתקה</button><pre>/review-code</pre></div>
+        <div class="code"><button class="copy">Copy</button><pre>/review-code</pre></div>
       </li>
       <li><b>עכשיו אתם</b>מצאו לפחות בעיה אחת ש-Copilot לא ציין. רעיונות לבדיקה: חצות בדיוק, שתי העברות באותה שנייה, סכום שלילי שעוקף את הבדיקה, העברה שנדחתה ובכל זאת נספרה.</li>
       <li><b>מוכיחים</b>כתבו (או בקשו מ-Copilot לכתוב) טסט שנכשל ומראה את הבעיה. טסט אדום = הוכחה.</li>
@@ -445,7 +445,7 @@ applyTo: "tests/**"
       <li><b>ב-Daily של מחרתיים</b>משפט אחד מכל אחד: מה עבד ומה לא. מה שלא עבד הופך לכלל חדש בקובץ.</li>
     </ol>
     <h3><code>.github/copilot-instructions.md</code></h3>
-    <div class="code"><button class="copy">העתקה</button><pre># Team conventions
+    <div class="code"><button class="copy">Copy</button><pre># Team conventions
 
 ## Money
 - All monetary amounts are integers in agorot (1 ILS = 100 agorot). Names end with _agorot.
@@ -464,7 +464,7 @@ applyTo: "tests/**"
 - pytest. Names: test_&lt;expected_behavior&gt;_when_&lt;condition&gt;.
 - Every numeric limit gets three boundary tests: just below, exactly at, just above.</pre></div>
     <h3><code>.github/prompts/refine-story.prompt.md</code> · מנתחים</h3>
-    <div class="code"><button class="copy">העתקה</button><pre>---
+    <div class="code"><button class="copy">Copy</button><pre>---
 description: "Analysts – review a user story, find gaps, and write Gherkin acceptance criteria"
 ---
 You are a senior business analyst in a banking team, reviewing a user story before it goes into a sprint.
@@ -473,7 +473,7 @@ You are a senior business analyst in a banking team, reviewing a user story befo
 3. Out of scope – 2-3 bullets.
 Keep it short and concrete. Do not write code.</pre></div>
     <h3><code>.github/prompts/generate-test-cases.prompt.md</code> · בודקים</h3>
-    <div class="code"><button class="copy">העתקה</button><pre>---
+    <div class="code"><button class="copy">Copy</button><pre>---
 description: "Testers – turn acceptance criteria into a test-case table with boundary values"
 ---
 From the acceptance criteria in the attached story, produce a table:
@@ -484,7 +484,7 @@ From the acceptance criteria in the attached story, produce a table:
 - At least one case that verifies the audit log.
 After the table, list acceptance criteria too ambiguous to test. No code yet.</pre></div>
     <h3><code>.github/prompts/review-code.prompt.md</code> · מפתחים</h3>
-    <div class="code"><button class="copy">העתקה</button><pre>---
+    <div class="code"><button class="copy">Copy</button><pre>---
 description: "Developers – strict code review against the team conventions"
 ---
 Act as a strict senior reviewer. Review the current changes against .github/copilot-instructions.md and general correctness.
@@ -517,13 +517,13 @@ If you are not sure something is a problem, say so instead of guessing. Do not r
       const text = btn.nextElementSibling.textContent;
       try {
         await navigator.clipboard.writeText(text);
-        btn.textContent = 'הועתק'; btn.classList.add('done');
+        btn.textContent = 'Copied'; btn.classList.add('done');
       } catch (e) {
         const r = document.createRange(); r.selectNodeContents(btn.nextElementSibling);
         const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-        btn.textContent = 'סמנו והעתיקו';
+        btn.textContent = 'Select & copy';
       }
-      setTimeout(() => { btn.textContent = 'העתקה'; btn.classList.remove('done'); }, 1600);
+      setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1600);
     });
   });
 
