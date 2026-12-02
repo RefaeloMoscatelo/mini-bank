@@ -136,6 +136,12 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding-bottom:40px}
 <!-- START -->
 <section class="panel" id="p-start" role="tabpanel">
   <div class="card">
+    <h2>לפני שמתחילים: פותחים את הריפו</h2>
+    <p>כל התרגילים עובדים על אותו ריפו. פותחים אותו ב-VS Code: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>, מקלידים <code>Git: Clone</code>, מדביקים את הכתובת ובוחרים Open.</p>
+    <div class="code"><button class="copy">העתקה</button><pre>https://github.com/RefaeloMoscatelo/mini-bank</pre></div>
+    <p class="small">עובדים בדפדפן? אפשר לפתוח את הריפו ישירות ב-<a href="https://github.com/RefaeloMoscatelo/mini-bank">GitHub</a>.</p>
+  </div>
+  <div class="card">
     <h2>המשימה שלנו</h2>
     <blockquote>כלקוח, אני רוצה מגבלה על סכום ההעברות היומי, כדי להגן על החשבון שלי מהונאות. המגבלה: 20,000 ₪ ביום.</blockquote>
     <h3>מה קורה בסדנה</h3>
@@ -213,9 +219,6 @@ Answer in Hebrew. Keep it short and concrete. Do not write code.</pre></div>
     </div>
     <h3>התרגיל</h3>
     <ol class="steps">
-      <li><b>פותחים את הריפו ב-VS Code</b><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>, מקלידים <code>Git: Clone</code>, מדביקים את הכתובת ובוחרים Open:
-        <div class="code"><button class="copy">העתקה</button><pre>https://github.com/RefaeloMoscatelo/mini-bank</pre></div>
-      </li>
       <li><b>מייצרים טבלת תרחישים</b>ב-Chat, מצב Ask:
         <div class="code"><button class="copy">העתקה</button><pre>/generate-test-cases #file:docs/stories/daily-limit.md</pre></div>
       </li>
@@ -346,9 +349,6 @@ test('user can add a todo item', async ({ page }) =&gt; {
     <h2>מפתחים: מ-Completions ל-Agent שמכיר את הצוות</h2>
         <div class="goal">המטרה: לראות ש-Copilot עובד לפי הכללים שלנו, ושאפשר ללמד אותו כלל חדש בשורה אחת.</div>
     <ol class="steps">
-      <li><b>פותחים את הריפו ב-VS Code</b><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>, מקלידים <code>Git: Clone</code>, מדביקים את הכתובת ובוחרים Open:
-        <div class="code"><button class="copy">העתקה</button><pre>https://github.com/RefaeloMoscatelo/mini-bank</pre></div>
-      </li>
       <li><b>קוראים את כללי הצוות</b>פותחים את <code>.github/copilot-instructions.md</code>. הקובץ הזה נטען אוטומטית לכל בקשה ב-Chat וב-Agent.</li>
       <li><b>מבינים את הקוד לפני שנוגעים בו</b>מצב Ask:
         <div class="code"><button class="copy">העתקה</button><pre>#codebase Explain how a transfer flows through this project, from TransferService.transfer to the audit log. Keep it to 6 bullets.</pre></div>
@@ -377,9 +377,6 @@ Follow the team conventions. Add tests. When done, run all tests and fix anythin
     <div class="meta"><span><b>רמה:</b> מכירים VS Code</span></div>
     <div class="goal">אתם מפתחי .NET, והריפו כתוב ב-Python. המטרה: לראות איך Copilot מאפשר לתרום בשפה שאתם לא מכירים, בלי להתפשר על כללי הצוות. בהמשך המנחה מגיע אליכם עם משהו שעוד לא ניסיתם.</div>
     <ol class="steps">
-      <li><b>פותחים את הריפו ב-VS Code</b><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>, מקלידים <code>Git: Clone</code>, מדביקים את הכתובת ובוחרים Open:
-        <div class="code"><button class="copy">העתקה</button><pre>https://github.com/RefaeloMoscatelo/mini-bank</pre></div>
-      </li>
       <li><b>מתרגמים את הפרויקט לעולם שלכם</b>
         <div class="code"><button class="copy">העתקה</button><pre>#codebase I'm a C#/.NET developer. Map this Python project to .NET concepts I know: project structure, pytest vs xUnit, fixtures vs constructor injection, dataclasses vs records, Protocol vs interface. Short table.</pre></div>
       </li>
@@ -416,9 +413,6 @@ applyTo: "tests/**"
     <div class="meta"><span><b>מתאים ל:</b> מי שעוד לא משוכנע</span></div>
     <div class="goal">ספקנות היא בדיוק התכונה שצריך כדי לעבוד נכון עם AI. כאן היא הכלי העיקרי שלכם.</div>
     <ol class="steps">
-      <li><b>פותחים את הריפו ב-VS Code</b><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>, מקלידים <code>Git: Clone</code>, מדביקים את הכתובת ובוחרים Open:
-        <div class="code"><button class="copy">העתקה</button><pre>https://github.com/RefaeloMoscatelo/mini-bank</pre></div>
-      </li>
       <li><b>לוקחים קוד שה-AI כתב</b>הבראנץ' <code>demo/after</code> (המימוש מהדמו), או ה-Diff של חבר מטאב המפתחים.</li>
       <li><b>נותנים ל-Copilot לבקר את עצמו</b>
         <div class="code"><button class="copy">העתקה</button><pre>/review-code</pre></div>
