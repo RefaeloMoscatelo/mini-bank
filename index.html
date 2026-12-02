@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סדנת Copilot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Geist+Mono&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an upbeat lab handout, direct and practical, one task per tab
+   IDEA: one story, five coloured lanes: every role owns its colour
+   PICTURE: the deep-blue header band, the colour-coded role tabs and the active exercise card
+   COLOUR and TYPE: deep royal blue band, warm paper ground, coral accent, one hue per role; Geist + Heebo
+   LAYOUT: bold header band, sticky tab rail, exercise steps in one column, prompts in dark code panels */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f6f3ee,#0d1424);--card:light-dark(#ffffff,#162036);--ink:light-dark(#14213d,#eef2fb);
+  --muted:light-dark(#56607a,#a3b0cc);--line:light-dark(#e3ddd2,#26324d);
+  --band:light-dark(#1d3fb8,#14287a);--band2:light-dark(#2f5be0,#1e3aa8);--band-ink:#ffffff;
+  --acc:#ff5a4e;--code:#101a33;--code-ink:#e8eeff;
+  --c-start:#ff5a4e;--c-analysts:#0ea5a0;--c-testers:#f59e0b;--c-devs:#3b6cf6;--c-advanced:#e8467c;--c-reviewer:#16a34a;--c-tomorrow:#ff5a4e;--c-playwright:#ea580c;
+  --role:var(--acc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,Heebo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,44px) max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+header.band{background:radial-gradient(120% 140% at 0% 0%,var(--band2) 0%,var(--band) 55%);color:var(--band-ink);padding-block:clamp(28px,5vw,56px)}
+header .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(28px,4.5vw,46px);line-height:1.05;margin:0;font-weight:700;text-wrap:balance}
+.sub{color:#dbe4ff;margin:10px 0 0;max-width:62ch;font-size:17px}
+.story-chip{background:#ffffff1f;border:1px solid #ffffff40;border-radius:12px;padding:12px 16px;font-size:15px;color:#fff}
+.story-chip b{color:#ffd2cc;font-family:"Geist Mono",monospace}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.legend i{width:28px;height:6px;border-radius:3px;display:block}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 6px 18px -14px #14213d55}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);max-width:calc(1000px + 10vw);margin:0 auto;scrollbar-width:thin}
+.tabs a{--c:var(--acc);flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 9%,var(--card));color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;transition:background .15s,color .15s}
+.tabs a:hover{background:color-mix(in srgb,var(--c) 20%,var(--card))}
+.tabs a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tabs a[aria-selected=true]{background:var(--c);border-color:var(--c);color:#fff}
+.tabs a .dot{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.tabs a[aria-selected=true] .dot{background:#fff}
+[data-t=start],#p-start{--c:var(--c-start);--role:var(--c-start)}
+[data-t=analysts],#p-analysts{--c:var(--c-analysts);--role:var(--c-analysts)}
+[data-t=testers],#p-testers{--c:var(--c-testers);--role:var(--c-testers)}
+[data-t=devs],#p-devs{--c:var(--c-devs);--role:var(--c-devs)}
+[data-t=advanced],#p-advanced{--c:var(--c-advanced);--role:var(--c-advanced)}
+[data-t=reviewer],#p-reviewer{--c:var(--c-reviewer);--role:var(--c-reviewer)}
+[data-t=tomorrow],#p-tomorrow{--c:var(--c-tomorrow);--role:var(--c-tomorrow)}
+[data-t=playwright],#p-playwright{--c:var(--c-playwright);--role:var(--c-playwright)}
+.flow{margin:16px 0 8px;background:color-mix(in srgb,var(--role) 6%,var(--card));border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto}
+.flow svg{display:block;width:100%;min-width:560px;height:auto}
+.flow .bx{fill:var(--card);stroke:var(--role);stroke-width:2}
+.flow .bx.hi{fill:var(--role)}
+.flow .t1{fill:var(--ink);font:700 15px Geist,Heebo,sans-serif}
+.flow .t2{fill:var(--muted);font:13px Geist,Heebo,sans-serif}
+.flow .hi+.t1,.flow .hi+.t1+.t2{fill:#fff}
+.flow .ar{stroke:var(--role);stroke-width:2;fill:none}
+.cmds td:first-child{direction:ltr;text-align:left;color:var(--ink);font-weight:500}
+.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin:12px 0}
+.path>div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
+.path>div b{display:block;font-size:16px;color:color-mix(in srgb,var(--role) 75%,var(--ink))}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--role);border-radius:16px;padding:clamp(18px,3vw,32px);margin-bottom:18px;box-shadow:0 10px 30px -22px #14213d66}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 6px}
+h3{font-size:18px;margin:22px 0 8px;color:color-mix(in srgb,var(--role) 70%,var(--ink))}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.meta span{font-size:14px;background:color-mix(in srgb,var(--role) 10%,var(--card));border:1px solid color-mix(in srgb,var(--role) 30%,transparent);border-radius:8px;padding:4px 10px}
+.meta span b{color:color-mix(in srgb,var(--role) 75%,var(--ink))}
+.goal{border-inline-start:5px solid var(--role);background:color-mix(in srgb,var(--role) 12%,var(--card));padding:12px 16px;border-radius:10px;margin:14px 0}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps>li{counter-increment:s;position:relative;padding-inline-start:52px;margin:0 0 20px}
+ol.steps>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--role);color:#fff;display:grid;place-items:center;font-weight:700;box-shadow:0 4px 10px -4px var(--role)}
+ol.steps>li>b:first-child{display:block;font-size:17px;margin-bottom:2px;padding-top:5px}
+.code{display:flex;flex-direction:column;margin:10px 0}
+pre{direction:ltr;text-align:left;background:var(--code);color:var(--code-ink);border-radius:10px;padding:16px 16px 16px;margin:0;font:14px/1.55 "Geist Mono",Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.copy{align-self:flex-end;margin-bottom:6px;min-height:32px;padding:0 12px;border-radius:7px;border:1px solid #3a3d42;background:#26292d;color:#e9eaec;font:500 13px Geist,Heebo,sans-serif;cursor:pointer}
+.copy.done{background:var(--role);border-color:var(--role);color:#fff}
+pre{border-inline-end:4px solid var(--role)}
+code{font-family:"Geist Mono",monospace;font-size:.9em;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:1px 5px;direction:ltr;unicode-bidi:embed}
+kbd{font-family:"Geist Mono",monospace;font-size:13px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--card);direction:ltr;unicode-bidi:embed}
+.done-list{list-style:none;padding:0;margin:8px 0 0}
+.done-list li{display:flex;gap:10px;align-items:flex-start;margin:6px 0}
+.done-list input{width:20px;height:20px;margin-top:3px;accent-color:var(--role);flex:none}
+.done-list input:checked+label{color:var(--muted);text-decoration:line-through}
+.bonus{border:2px dashed color-mix(in srgb,var(--role) 60%,transparent);background:color-mix(in srgb,var(--role) 6%,var(--card));border-radius:12px;padding:12px 16px;margin-top:16px}
+.bonus h3{margin-top:0;color:color-mix(in srgb,var(--role) 80%,var(--ink))}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:12px}
+.role{display:block;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--c) 10%,var(--card));border:1px solid color-mix(in srgb,var(--c) 35%,transparent);border-inline-start:6px solid var(--c);border-radius:12px;padding:14px 16px;min-height:44px;transition:transform .15s}
+.role:hover{transform:translateY(-2px)}
+.role b{display:block;font-size:17px}.role span{color:var(--muted);font-size:14px}
+.role.r-analysts{--c:var(--c-analysts)}.role.r-testers{--c:var(--c-testers)}.role.r-devs{--c:var(--c-devs)}.role.r-advanced{--c:var(--c-advanced)}.role.r-reviewer{--c:var(--c-reviewer)}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:10px 0}
+.keys div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
+.keys div b{display:block}
+blockquote{margin:12px 0;padding:14px 18px;background:var(--bg);border-radius:10px;border-inline-start:4px solid var(--ink);font-size:17px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:start;vertical-align:top}
+th{color:var(--muted);font-weight:500}
+td:first-child{white-space:nowrap;font-family:"Geist Mono",monospace;color:var(--role);font-weight:700}
+blockquote{border-inline-start-color:var(--role)}
+.small{color:var(--muted);font-size:14px}
+footer{color:var(--muted);font-size:14px;text-align:center;padding-bottom:40px}
+@media(max-width:600px){ol.steps>li{padding-inline-start:44px}ol.steps>li::before{width:30px;height:30px}}
+@media(prefers-reduced-motion:no-preference){.panel.on{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>משימה אחת, כל הצוות, Copilot אחד</h1>
+      <p class="sub">בחרו את הטאב של התפקיד שלכם. כל תרגיל עובד על אותה משימה, כך שבסוף נחבר את החלקים יחד.</p>
+      <div class="legend" aria-hidden="true"><i style="background:var(--c-analysts)"></i><i style="background:var(--c-testers)"></i><i style="background:var(--c-devs)"></i><i style="background:var(--c-advanced)"></i><i style="background:var(--c-reviewer)"></i></div>
+    </div>
+    <div class="story-chip"><b>המשימה:</b> הגבלת העברה יומית · 20,000 ₪</div>
+  </div>
+</header>
+
+<nav aria-label="תפקידים">
+  <div class="tabs" role="tablist">
+    <a href="#start" role="tab" data-t="start">מתחילים כאן</a>
+    <a href="#analysts" role="tab" data-t="analysts"><span class="dot"></span>מנתחי מערכות</a>
+    <a href="#testers" role="tab" data-t="testers"><span class="dot"></span>בודקים</a>
+    <a href="#playwright" role="tab" data-t="playwright"><span class="dot"></span>Playwright</a>
+    <a href="#devs" role="tab" data-t="devs"><span class="dot"></span>מפתחים</a>
+    <a href="#advanced" role="tab" data-t="advanced"><span class="dot"></span>מפתחים מתקדמים</a>
+    <a href="#reviewer" role="tab" data-t="reviewer"><span class="dot"></span>אתגר Reviewer</a>
+    <a href="#tomorrow" role="tab" data-t="tomorrow">מחר בבוקר</a>
+  </div>
+</nav>
+
+<main class="band"><div class="wrap">
+
+<!-- START -->
+<section class="panel" id="p-start" role="tabpanel">
+  <div class="card">
+    <h2>המשימה שלנו</h2>
+    <blockquote>כלקוח, אני רוצה מגבלה על סכום ההעברות היומי, כדי להגן על החשבון שלי מהונאות. המגבלה: 20,000 ₪ ביום.</blockquote>
+    <h3>מה קורה בסדנה</h3>
+    <table>
+      <thead><tr><th>דקה</th><th>מה קורה</th></tr></thead>
+      <tbody>
+        <tr><td>0–2</td><td>פתיחה. כולם פותחים את הדף הזה.</td></tr>
+        <tr><td>2–8</td><td>דמו משותף: המשימה עוברת ממנתח למפתח, ו-Copilot עובד לפי הכללים של הצוות.</td></tr>
+        <tr><td>8–17</td><td>מעבדה: כל אחד בטאב שלו. מי שחדש ב-VS Code מקבל קודם התמצאות קצרה עם המנחה.</td></tr>
+        <tr><td>17–20</td><td>כל תפקיד משתף דבר אחד שעבד, מוסיפים כלל לקובץ הצוות, ויוצאים עם משימה למחר.</td></tr>
+      </tbody>
+    </table>
+    <h3>לאיזה טאב אני הולך/ת?</h3>
+    <div class="grid">
+      <a class="role r-analysts" href="#analysts"><b>מנתחי מערכות</b><span>בדפדפן, בלי התקנות</span></a>
+      <a class="role r-testers" href="#testers"><b>בודקים</b><span>התמצאות ב-VS Code ואז תרגיל</span></a>
+      <a class="role r-devs" href="#devs"><b>מפתחים</b><span>Agent Mode וכללי הצוות</span></a>
+      <a class="role r-advanced" href="#advanced"><b>מפתחים מתקדמים</b><span>מחוץ לקופסה: שפה שאתם לא מכירים</span></a>
+      <a class="role r-reviewer" href="#reviewer"><b>אתגר Reviewer</b><span>למי שרוצה לתפוס את ה-AI בטעות</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ANALYSTS -->
+<section class="panel" id="p-analysts" role="tabpanel">
+  <div class="card">
+    <h2>מנתחי מערכות: מחדדים את המשימה</h2>
+    <div class="meta"><span><b>התקנות:</b> אין</span></div>
+    <div class="goal">המטרה: לקבל את השאלות שהמפתחים היו שואלים באמצע הספרינט, עכשיו, לפני שורת קוד אחת.</div>
+    <ol class="steps">
+      <li><b>פותחים את Copilot Chat</b>נכנסים ל-github.com ולוחצים על סמל Copilot בראש הדף (או ניגשים ישירות ל-github.com/copilot).</li>
+      <li><b>מדביקים את הפרומפט עם המשימה</b>
+        <div class="code"><button class="copy">העתקה</button><pre>You are a senior business analyst in a banking team, reviewing a user story before it goes into a sprint.
+
+User story:
+"As a customer, I want a limit on the total amount I can transfer per day, so that my account is protected from fraud. The limit is 20,000 ILS per day."
+
+1. Open questions – list up to 7 ambiguities or missing decisions that a developer or tester would otherwise ask mid-sprint. Think about definitions ("a day", "a transfer"), boundaries (inclusive/exclusive), failure and cancellation, time zones, concurrency, what the customer sees, audit/regulation. Propose a sensible default answer for each.
+2. Acceptance criteria – write them in Gherkin (Given / When / Then) using the defaults. Include at least one boundary scenario and one negative scenario.
+3. Out of scope – 2-3 bullets.
+
+Answer in Hebrew. Keep it short and concrete. Do not write code.</pre></div>
+      </li>
+      <li><b>מחליטים כמו צוות</b>עוברים על השאלות הפתוחות. איפה שאתם לא מסכימים עם ברירת המחדל, כותבים ל-Copilot את ההחלטה שלכם. למשל: "יום = יום קלנדרי לפי שעון ישראל" או "העברות שנדחו לא נספרות".</li>
+      <li><b>מבקשים את הגרסה הסופית</b>
+        <div class="code"><button class="copy">העתקה</button><pre>Update the acceptance criteria with our decisions above. Return only the final Gherkin scenarios, numbered, ready to paste into the story.</pre></div>
+      </li>
+    </ol>
+    <h3>סיימתם כש:</h3>
+    <ul class="done-list">
+      <li><input type="checkbox" id="a1"><label for="a1">יש לפחות 5 תרחישי Gherkin, כולל גבול ושלילי</label></li>
+      <li><input type="checkbox" id="a2"><label for="a2">כל שאלה פתוחה קיבלה החלטה (שלכם או של Copilot)</label></li>
+      <li><input type="checkbox" id="a3"><label for="a3">אתם מוכנים לשתף את קריטריוני הקבלה עם הבודקים</label></li>
+    </ul>
+    <div class="bonus"><h3>בונוס</h3>
+      <div class="code"><button class="copy">העתקה</button><pre>Write a short message (in Hebrew) to the Product Owner listing only the decisions we still need from them, each with our recommended answer.</pre></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTERS -->
+<section class="panel" id="p-testers" role="tabpanel">
+  <div class="card">
+    <h2>בודקים: מתרחישים לאוטומציה</h2>
+        <div class="goal">המטרה: הידע שלכם (מה לבדוק) נשאר שלכם. Copilot מוריד את המחסום של איך לכתוב את זה כאוטומציה.</div>
+    <h3>התמצאות ב-VS Code (עם המנחה)</h3>
+    <div class="keys">
+      <div><b>Explorer: הקבצים</b><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd></div>
+      <div><b>Chat: חלון Copilot</b><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>I</kbd></div>
+      <div><b>Terminal: הרצת פקודות</b><kbd>Ctrl</kbd>+<kbd>`</kbd></div>
+      <div><b>Ask או Agent</b>בתחתית חלון ה-Chat. Ask עונה, Agent גם עורך קבצים ומריץ פקודות.</div>
+      <div><b>לצרף קובץ לשאלה</b>מקלידים <code>#file:</code> ובוחרים קובץ</div>
+      <div><b>פרומפט שמור של הצוות</b>מקלידים <code>/</code> ובוחרים מהרשימה</div>
+    </div>
+    <h3>התרגיל</h3>
+    <ol class="steps">
+      <li><b>מייצרים טבלת תרחישים</b>ב-Chat, מצב Ask:
+        <div class="code"><button class="copy">העתקה</button><pre>/generate-test-cases #file:docs/stories/daily-limit.md</pre></div>
+      </li>
+      <li><b>עושים מה שבודק עושה</b>קוראים את הטבלה. מה חסר? (רמז: מה קורה בחצות? ומה עם שני חשבונות של אותו לקוח?) מבקשים מ-Copilot להוסיף את מה שמצאתם.</li>
+      <li><b>הופכים לאוטומציה</b>עוברים למצב Agent:
+        <div class="code"><button class="copy">העתקה</button><pre>Convert the test-case table into pytest tests in tests/test_daily_limit.py.
+Use the fake_clock and audit_log fixtures from tests/conftest.py. Run the tests.</pre></div>
+      </li>
+      <li><b>קוראים את התוצאה</b>טסטים אדומים? זה צפוי, כי הפיצ'ר עוד לא קיים בריפו שלכם. זה בדיוק TDD: הבודקים הגדירו מה "עובד" לפני שנכתב קוד. המפתחים ישתמשו בטסטים שלכם.</li>
+    </ol>
+    <h3>סיימתם כש:</h3>
+    <ul class="done-list">
+      <li><input type="checkbox" id="t1"><label for="t1">יש טבלה עם ערכי גבול: 19,999.99 ₪ · 20,000 ₪ · 20,000.01 ₪</label></li>
+      <li><input type="checkbox" id="t2"><label for="t2">הוספתם לפחות תרחיש אחד ש-Copilot פספס</label></li>
+      <li><input type="checkbox" id="t3"><label for="t3">הקובץ tests/test_daily_limit.py קיים ורץ</label></li>
+    </ul>
+    <div class="bonus"><h3>בונוס</h3>
+      <div class="code"><button class="copy">העתקה</button><pre>Which of these tests would still pass if the limit were checked with "&gt;" instead of "&gt;="? What does that tell us about our test coverage?</pre></div>
+      <p>סיימתם? עברו לטאב <a href="#playwright">Playwright</a> וראו איך אותה טבלה הופכת לבדיקה שרצה על המסך עצמו.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PLAYWRIGHT -->
+<section class="panel" id="p-playwright" role="tabpanel">
+  <div class="card">
+    <h2>Playwright: התרחיש הידני שלכם, רץ לבד בדפדפן</h2>
+    <div class="meta"><span><b>למי:</b> בודקים</span><span><b>בסדנה:</b> בלי התקנה</span><span><b>בליווי:</b> שבוע 2</span></div>
+    <div class="goal">Playwright הוא כלי חינמי של Microsoft לאוטומציה של דפדפן: הוא פותח את המסך, לוחץ, מקליד ובודק, בדיוק כמו בודק ידני. Copilot כותב את הקוד. אתם מחליטים מה לבדוק.</div>
+
+    <div class="flow">
+      <svg viewBox="0 0 900 140" role="img" aria-label="מטבלת תרחישים לבדיקה אוטומטית שרצה בדפדפן">
+        <defs><marker id="pw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--c-playwright)"/></marker></defs>
+        <rect class="bx" x="700" y="30" width="180" height="80" rx="12"/><text class="t1" x="790" y="64" text-anchor="middle">טבלת תרחישים</text><text class="t2" x="790" y="88" text-anchor="middle">הידע של הבודק</text>
+        <rect class="bx hi" x="470" y="30" width="180" height="80" rx="12"/><text class="t1" x="560" y="64" text-anchor="middle">Copilot</text><text class="t2" x="560" y="88" text-anchor="middle">כותב את הבדיקה</text>
+        <rect class="bx" x="240" y="30" width="180" height="80" rx="12"/><text class="t1" x="330" y="64" text-anchor="middle">קובץ ‎.spec</text><text class="t2" x="330" y="88" text-anchor="middle">אתם עוברים ומאשרים</text>
+        <rect class="bx" x="20" y="30" width="180" height="80" rx="12"/><text class="t1" x="110" y="64" text-anchor="middle">הרצה + דוח</text><text class="t2" x="110" y="88" text-anchor="middle">ירוק / אדום + צילומים</text>
+        <path class="ar" d="M698 70H654" marker-end="url(#pw-arrow)"/>
+        <path class="ar" d="M468 70H424" marker-end="url(#pw-arrow)"/>
+        <path class="ar" d="M238 70H204" marker-end="url(#pw-arrow)"/>
+      </svg>
+    </div>
+
+    <div class="path">
+      <div><b>מסלול א׳ · בסדנה</b>בלי להתקין כלום. מבקשים מ-Copilot להפוך את טבלת התרחישים לבדיקת Playwright ורואים איך זה נראה. רק קוראים, לא מריצים.</div>
+      <div><b>מסלול ב׳ · אחרי הסדנה</b>מתקינים, מקליטים בדיקה ראשונה, מריצים, ומחברים את Copilot. זה התוכן של שבוע 2 בליווי.</div>
+    </div>
+
+    <h3>מסלול א׳ · בסדנה</h3>
+    <ol class="steps">
+      <li><b>ממירים את הטבלה לבדיקת מסך</b>באותו Chat שבו יצרתם את טבלת התרחישים:
+        <div class="code"><button class="copy">העתקה</button><pre>Convert 3 rows of the test-case table above into a Playwright test in TypeScript (transfer-limit.spec.ts).
+Assume a web "Transfer" screen with: an "Amount" field, a "To account" field, a "Send" button,
+and an error message area (role="alert").
+Use getByLabel / getByRole locators only (no CSS selectors). One test per row. Add a short comment above each test with the row ID.</pre></div>
+      </li>
+      <li><b>קוראים כמו בודק</b>שימו לב: כל בדיקה היא בדיוק שורה בטבלה שלכם. <code>getByLabel('Amount')</code> הוא "השדה סכום", ו-<code>expect(...).toBeVisible()</code> הוא "התוצאה הצפויה". אין כאן משהו שלא כתבתם בעצמכם בטבלה.</li>
+    </ol>
+
+    <h3>מסלול ב׳ · התקנה ובדיקה ראשונה</h3>
+    <ol class="steps">
+      <li><b>מתקינים את התוסף ב-VS Code</b>בחלון ה-Extensions (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>) מחפשים <code>Playwright Test for VSCode</code> של Microsoft ומתקינים. צריך Node.js מותקן במחשב.</li>
+      <li><b>יוצרים פרויקט</b>בתיקייה חדשה, בטרמינל:
+        <div class="code"><button class="copy">העתקה</button><pre>npm init playwright@latest</pre></div>
+        עונים על השאלות (TypeScript, תיקיית tests, להתקין דפדפנים: כן). בסוף יש קובץ <code>playwright.config.ts</code> ובדיקה לדוגמה. בארגון עם Proxy, הורדת הדפדפנים יכולה להיחסם: אם זה קורה, פונים ל-IT.</li>
+      <li><b>מקליטים בדיקה בלי לכתוב קוד</b>Playwright מקליט את מה שאתם עושים בדפדפן והופך את זה לקוד:
+        <div class="code"><button class="copy">העתקה</button><pre>npx playwright codegen https://demo.playwright.dev/todomvc</pre></div>
+        נפתחים דפדפן וחלון קוד. מוסיפים משימה, מסמנים אותה כבוצעה, ורואים את הקוד נכתב. אפשר להקליט גם מתוך התוסף: Testing ← Record new.</li>
+      <li><b>מוסיפים בדיקה של תוצאה</b>הקלטה מתעדת פעולות. בדיקה צריכה גם תוצאה צפויה. ב-Copilot Chat:
+        <div class="code"><button class="copy">העתקה</button><pre>#file:tests/recorded.spec.ts Add assertions after each step that verify what the user should see.
+Rename the test to describe the scenario. Keep getByRole / getByLabel / getByTestId locators.</pre></div>
+      </li>
+      <li><b>מריצים ורואים</b>
+        <div class="code"><button class="copy">העתקה</button><pre>npx playwright test --ui</pre></div>
+        מצב UI מראה כל צעד עם צילום מסך, ואפשר "לחזור בזמן" לכל רגע בבדיקה. אחרי הרצה רגילה, <code>npx playwright show-report</code> פותח דוח HTML.</li>
+      <li><b>בדיקה נכשלה? נותנים ל-Copilot לחקור</b>
+        <div class="code"><button class="copy">העתקה</button><pre>This Playwright test fails with the error below. Explain in simple terms what went wrong
+(app bug, timing, or a wrong locator), and suggest a fix. Do not add fixed waits (waitForTimeout).
+
+&lt;paste the error here&gt;</pre></div>
+      </li>
+    </ol>
+
+    <h3>הדוגמה שתקבלו (TodoMVC)</h3>
+    <div class="code"><button class="copy">העתקה</button><pre>import { test, expect } from '@playwright/test';
+
+test('user can add a todo item', async ({ page }) =&gt; {
+  await page.goto('https://demo.playwright.dev/todomvc');
+
+  const newTodo = page.getByPlaceholder('What needs to be done?');
+  await newTodo.fill('Buy milk');
+  await newTodo.press('Enter');
+
+  await expect(page.getByTestId('todo-title')).toHaveText(['Buy milk']);
+});</pre></div>
+
+    <h3>פקודות שכדאי להכיר</h3>
+    <table class="cmds">
+      <thead><tr><th>פקודה</th><th>מה היא עושה</th></tr></thead>
+      <tbody>
+        <tr><td>npx playwright test</td><td>מריץ את כל הבדיקות (ברירת מחדל: בלי חלון דפדפן)</td></tr>
+        <tr><td>npx playwright test --headed</td><td>מריץ עם דפדפן גלוי, כדי לראות מה קורה</td></tr>
+        <tr><td>npx playwright test --ui</td><td>מצב אינטראקטיבי עם צילום לכל צעד</td></tr>
+        <tr><td>npx playwright codegen &lt;url&gt;</td><td>מקליט פעולות בדפדפן והופך אותן לקוד</td></tr>
+        <tr><td>npx playwright show-report</td><td>פותח את דוח ה-HTML של ההרצה האחרונה</td></tr>
+      </tbody>
+    </table>
+    <p class="small">עובדים ב-Python? אותו כלי: <code>pip install pytest-playwright</code> ואז <code>playwright install</code>.</p>
+
+    <div class="bonus"><h3>השלב הבא: Copilot שמפעיל את הדפדפן בעצמו</h3>
+      עם Playwright MCP, ה-Agent של Copilot יכול לפתוח את האפליקציה, לבצע את התרחיש מהטבלה שלכם, ולכתוב את הבדיקה ממה שראה. ב-VS Code מוסיפים לקובץ <code>.vscode/mcp.json</code>:
+      <div class="code"><button class="copy">העתקה</button><pre>{
+  "servers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"]
+    }
+  }
+}</pre></div>
+      <p class="small">בארגון זה דורש אישור של מנהל המערכת (Policy של MCP ב-Copilot). כדאי לבדוק לפני שמנסים.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DEVS -->
+<section class="panel" id="p-devs" role="tabpanel">
+  <div class="card">
+    <h2>מפתחים: מ-Completions ל-Agent שמכיר את הצוות</h2>
+        <div class="goal">המטרה: לראות ש-Copilot עובד לפי הכללים שלנו, ושאפשר ללמד אותו כלל חדש בשורה אחת.</div>
+    <ol class="steps">
+      <li><b>קוראים את כללי הצוות</b>פותחים את <code>.github/copilot-instructions.md</code>. הקובץ הזה נטען אוטומטית לכל בקשה ב-Chat וב-Agent.</li>
+      <li><b>מבינים את הקוד לפני שנוגעים בו</b>מצב Ask:
+        <div class="code"><button class="copy">העתקה</button><pre>#codebase Explain how a transfer flows through this project, from TransferService.transfer to the audit log. Keep it to 6 bullets.</pre></div>
+      </li>
+      <li><b>מממשים עם Agent Mode</b>
+        <div class="code"><button class="copy">העתקה</button><pre>Implement the user story in #file:docs/stories/daily-limit.md: a daily transfer limit of 20,000 ILS per customer, per calendar day in Asia/Jerusalem.
+Follow the team conventions. Add tests. When done, run all tests and fix anything you broke.</pre></div>
+        עוקבים אחרי ה-Agent: הוא מתכנן, עורך קבצים ומריץ טרמינל. כל שינוי מוצג כ-Diff, ואתם מחליטים Keep או Undo.</li>
+      <li><b>בודקים שהוא עמד בכללים</b>סכומים ב-int אגורות? שגיאה דרך <code>TransferError</code> עם <code>ErrorCode</code> חדש? רישום Audit גם על דחייה? זמן דרך <code>clock</code>?</li>
+      <li><b>מלמדים אותו כלל חדש</b>מוסיפים שורה לקובץ ה-Instructions (למשל: <code>Every public method has an English docstring.</code>), מבקשים מה-Agent ליישר את הקוד, ורואים שהכלל נכנס לתוקף.</li>
+    </ol>
+    <h3>סיימתם כש:</h3>
+    <ul class="done-list">
+      <li><input type="checkbox" id="d1"><label for="d1">המשימה ממומשת וכל הטסטים ירוקים</label></li>
+      <li><input type="checkbox" id="d2"><label for="d2">בדקתם את ה-Diff מול 4 כללי הצוות</label></li>
+      <li><input type="checkbox" id="d3"><label for="d3">הוספתם כלל אחד וראיתם אותו מיושם</label></li>
+    </ul>
+    <div class="bonus"><h3>בונוס</h3>הריצו את הטסטים שהבודקים כתבו (<code>tests/test_daily_limit.py</code>) על המימוש שלכם. מי צדק?</div>
+  </div>
+</section>
+
+<!-- ADVANCED -->
+<section class="panel" id="p-advanced" role="tabpanel">
+  <div class="card">
+    <h2>מפתחים מתקדמים: מחוץ לקופסה</h2>
+    <div class="meta"><span><b>רמה:</b> מכירים VS Code</span></div>
+    <div class="goal">אתם מפתחי .NET, והריפו כתוב ב-Python. המטרה: לראות איך Copilot מאפשר לתרום בשפה שאתם לא מכירים, בלי להתפשר על כללי הצוות. בהמשך המנחה מגיע אליכם עם משהו שעוד לא ניסיתם.</div>
+    <ol class="steps">
+      <li><b>מתרגמים את הפרויקט לעולם שלכם</b>
+        <div class="code"><button class="copy">העתקה</button><pre>#codebase I'm a C#/.NET developer. Map this Python project to .NET concepts I know: project structure, pytest vs xUnit, fixtures vs constructor injection, dataclasses vs records, Protocol vs interface. Short table.</pre></div>
+      </li>
+      <li><b>מממשים את הגרסה הקשה של המשימה</b>המגבלה היא לכל לקוח, על כל החשבונות שלו יחד. ל-CUST-1 יש שני חשבונות (ACC-1 ו-ACC-3) ב-<code>conftest.py</code>.
+        <div class="code"><button class="copy">העתקה</button><pre>Implement the daily transfer limit story (#file:docs/stories/daily-limit.md) with these rules:
+- 20,000 ILS per CUSTOMER per calendar day (Asia/Jerusalem), summed across all of the customer's accounts.
+- Exactly 20,000 is allowed; rejected transfers do not count toward the limit.
+- Transfers between two accounts of the same customer do not count.
+Follow the team conventions, add boundary tests, run all tests.</pre></div>
+      </li>
+      <li><b>כותבים Prompt File משלכם</b>יוצרים <code>.github/prompts/pr-description.prompt.md</code> שכותב תיאור PR מה-Diff הנוכחי: מה השתנה, למה, איך לבדוק, סיכונים. מריצים אותו עם <code>/pr-description</code>.</li>
+      <li><b>כללים לפי תיקייה</b>יוצרים <code>.github/instructions/tests.instructions.md</code> עם כללים שחלים רק על טסטים:
+        <div class="code"><button class="copy">העתקה</button><pre>---
+applyTo: "tests/**"
+---
+- One behavior per test. Arrange / Act / Assert separated by blank lines.
+- Never assert on exception message text, only on ErrorCode.</pre></div>
+        מבקשים מה-Agent להוסיף טסט, ובודקים שהכללים האלה נכנסו לתוקף רק שם.</li>
+    </ol>
+    <h3>סיימתם כש:</h3>
+    <ul class="done-list">
+      <li><input type="checkbox" id="v1"><label for="v1">המגבלה עובדת ברמת לקוח, עם טסטי גבול ירוקים</label></li>
+      <li><input type="checkbox" id="v2"><label for="v2">יש לכם Prompt File משלכם שעובד</label></li>
+      <li><input type="checkbox" id="v3"><label for="v3">כללי tests.instructions.md מיושמים רק על טסטים</label></li>
+    </ul>
+    <div class="bonus"><h3>כשהמנחה מגיע: השלב הבא</h3>MCP: איך מחברים את ה-Agent ל-Jira או ל-GitHub, כך שהוא קורא את המשימה ישירות מה-Backlog. ו-Copilot Coding Agent: מה קורה כשנותנים לו Issue והוא פותח PR לבד.</div>
+  </div>
+</section>
+
+<!-- REVIEWER -->
+<section class="panel" id="p-reviewer" role="tabpanel">
+  <div class="card">
+    <h2>אתגר Reviewer: תפסו את ה-AI בטעות</h2>
+    <div class="meta"><span><b>מתאים ל:</b> מי שעוד לא משוכנע</span></div>
+    <div class="goal">ספקנות היא בדיוק התכונה שצריך כדי לעבוד נכון עם AI. כאן היא הכלי העיקרי שלכם.</div>
+    <ol class="steps">
+      <li><b>לוקחים קוד שה-AI כתב</b>הבראנץ' <code>demo/after</code> (המימוש מהדמו), או ה-Diff של חבר מטאב המפתחים.</li>
+      <li><b>נותנים ל-Copilot לבקר את עצמו</b>
+        <div class="code"><button class="copy">העתקה</button><pre>/review-code</pre></div>
+      </li>
+      <li><b>עכשיו אתם</b>מצאו לפחות בעיה אחת ש-Copilot לא ציין. רעיונות לבדיקה: חצות בדיוק, שתי העברות באותה שנייה, סכום שלילי שעוקף את הבדיקה, העברה שנדחתה ובכל זאת נספרה.</li>
+      <li><b>מוכיחים</b>כתבו (או בקשו מ-Copilot לכתוב) טסט שנכשל ומראה את הבעיה. טסט אדום = הוכחה.</li>
+      <li><b>בודקים את התיקון</b>מבקשים מה-Agent לתקן ובודקים: האם התיקון נכון, או שהוא רק גרם לטסט לעבור?</li>
+    </ol>
+    <h3>הניקוד</h3>
+    <ul class="done-list">
+      <li><input type="checkbox" id="r1"><label for="r1">בעיות ש-Copilot מצא לבד</label></li>
+      <li><input type="checkbox" id="r2"><label for="r2">בעיות שרק אתם מצאתם (עם טסט אדום)</label></li>
+      <li><input type="checkbox" id="r3"><label for="r3">תיקון שבדקתם ואישרתם</label></li>
+    </ul>
+    <p class="small">מה שמצאתם הופך לכלל בקובץ ה-Instructions, וכך הטעות לא תחזור.</p>
+  </div>
+</section>
+
+<!-- TOMORROW -->
+<section class="panel" id="p-tomorrow" role="tabpanel">
+  <div class="card">
+    <h2>מחר בבוקר: 3 צעדים</h2>
+    <ol class="steps">
+      <li><b>מעתיקים את הערכה לריפו אמיתי של הצוות</b>הקבצים למטה הם נקודת פתיחה. מתאימים 3–5 כללים שנכונים לקוד שלכם.</li>
+      <li><b>כל אחד, פריט אחד מה-Backlog</b>מנתחים מריצים את <code>/refine-story</code>, בודקים את <code>/generate-test-cases</code>, ומפתחים עובדים ב-Agent Mode או מריצים <code>/review-code</code>.</li>
+      <li><b>ב-Daily של מחרתיים</b>משפט אחד מכל אחד: מה עבד ומה לא. מה שלא עבד הופך לכלל חדש בקובץ.</li>
+    </ol>
+    <h3><code>.github/copilot-instructions.md</code></h3>
+    <div class="code"><button class="copy">העתקה</button><pre># Team conventions
+
+## Money
+- All monetary amounts are integers in agorot (1 ILS = 100 agorot). Names end with _agorot.
+- Never use float for money.
+
+## Errors
+- Business-rule violations raise TransferError(ErrorCode.&lt;CODE&gt;). Never bare Exception / ValueError.
+
+## Audit
+- Every money movement attempt, successful or rejected, calls audit.log_event(...).
+
+## Time
+- Never call datetime.now() directly. Use the injected clock. "Today" is Asia/Jerusalem.
+
+## Tests
+- pytest. Names: test_&lt;expected_behavior&gt;_when_&lt;condition&gt;.
+- Every numeric limit gets three boundary tests: just below, exactly at, just above.</pre></div>
+    <h3><code>.github/prompts/refine-story.prompt.md</code> · מנתחים</h3>
+    <div class="code"><button class="copy">העתקה</button><pre>---
+description: "Analysts – review a user story, find gaps, and write Gherkin acceptance criteria"
+---
+You are a senior business analyst in a banking team, reviewing a user story before it goes into a sprint.
+1. Open questions – up to 7 ambiguities a developer or tester would otherwise ask mid-sprint, each with a proposed default.
+2. Acceptance criteria in Gherkin, including at least one boundary and one negative scenario.
+3. Out of scope – 2-3 bullets.
+Keep it short and concrete. Do not write code.</pre></div>
+    <h3><code>.github/prompts/generate-test-cases.prompt.md</code> · בודקים</h3>
+    <div class="code"><button class="copy">העתקה</button><pre>---
+description: "Testers – turn acceptance criteria into a test-case table with boundary values"
+---
+From the acceptance criteria in the attached story, produce a table:
+| ID | Scenario | Preconditions | Input | Expected result | Type |
+- Type: Positive / Negative / Boundary / Edge.
+- Every numeric limit: just below, exactly at, just above.
+- Time-related edge cases (midnight Asia/Jerusalem) for per-day logic.
+- At least one case that verifies the audit log.
+After the table, list acceptance criteria too ambiguous to test. No code yet.</pre></div>
+    <h3><code>.github/prompts/review-code.prompt.md</code> · מפתחים</h3>
+    <div class="code"><button class="copy">העתקה</button><pre>---
+description: "Developers – strict code review against the team conventions"
+---
+Act as a strict senior reviewer. Review the current changes against .github/copilot-instructions.md and general correctness.
+Return a list sorted by severity (Blocker, Major, Minor): file and line, the problem, why it matters in a banking system, a concrete fix.
+If you are not sure something is a problem, say so instead of guessing. Do not rewrite the code unless asked.</pre></div>
+  </div>
+</section>
+
+</div></main>
+
+<script>
+{
+  const tabs = [...document.querySelectorAll('.tabs a')];
+  const names = tabs.map(a => a.dataset.t);
+  const show = () => {
+    const h = location.hash.slice(1);
+    const cur = names.includes(h) ? h : 'start';
+    tabs.forEach(a => {
+      const on = a.dataset.t === cur;
+      a.setAttribute('aria-selected', on);
+      if (on) a.scrollIntoView({block: 'nearest', inline: 'center'});
+    });
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + cur));
+  };
+  window.addEventListener('hashchange', () => { show(); window.scrollTo({top: 0}); });
+  show();
+
+  document.querySelectorAll('.copy').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const text = btn.nextElementSibling.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = 'הועתק'; btn.classList.add('done');
+      } catch (e) {
+        const r = document.createRange(); r.selectNodeContents(btn.nextElementSibling);
+        const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+        btn.textContent = 'סמנו והעתיקו';
+      }
+      setTimeout(() => { btn.textContent = 'העתקה'; btn.classList.remove('done'); }, 1600);
+    });
+  });
+
+  document.querySelectorAll('.done-list input').forEach(cb => {
+    try { cb.checked = localStorage.getItem('ck-' + cb.id) === '1'; } catch (e) {}
+    cb.addEventListener('change', () => { try { localStorage.setItem('ck-' + cb.id, cb.checked ? '1' : '0'); } catch (e) {} });
+  });
+}
+</script>
+</body>
+</html>
